@@ -1,0 +1,44 @@
+name: oxymoron (Lean)
+
+on:
+  push:
+    paths: ["oxymoron/**", ".github/workflows/oxymoron.yml"]
+  pull_request:
+    paths: ["oxymoron/**", ".github/workflows/oxymoron.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Lean version comes from oxymoron/lean-toolchain, e.g. leanprover/lean4:v4.15.0
+      - name: Read Lean version
+        id: lean
+        run: echo "version=$(sed 's/.*://' oxymoron/lean-toolchain)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Lean
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/lean
+          key: lean-${{ steps.lean.outputs.version }}-linux
+
+      - name: Install Lean
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          V: ${{ steps.lean.outputs.version }}
+        run: |
+          mkdir -p ~/lean
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/${V}/lean-${V#v}-linux.tar.zst" \
+            | tar --zstd -x -C ~/lean --strip-components=1
+
+      - name: Check proofs and CLI
+        run: |
+          export PATH="$HOME/lean/bin:$PATH"
+          oxymoron/check.sh

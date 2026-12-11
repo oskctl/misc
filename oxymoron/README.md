@@ -8,7 +8,13 @@ morphemes carry opposite senses (bitter + sweet, piano + forte, and
 lean Oxymoron.lean                          # check every proof (silent = all pass)
 lean --run Oxymoron.lean bittersweet atom   # classify words
 lean --run Oxymoron.lean                    # usage + known words
+./check.sh                                  # everything CI checks
 ```
+
+CI (`.github/workflows/oxymoron.yml`) runs `check.sh` on every push and PR
+that touches `oxymoron/`. It fails if the proofs don't compile, if Lean prints
+any warning (Lean only *warns* on `sorry`), if the source uses `sorry`,
+`admit`, `native_decide` or a new `axiom`, or if the checker misclassifies a word.
 
 ```
   bittersweet: oxymoron — bitter (bitter) opposes sweet (sweet)

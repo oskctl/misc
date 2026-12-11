@@ -12,7 +12,7 @@ A grab bag of small, single-file Python utilities at the root, plus the `hdsi/` 
 
 The `hdsi/` subproject (Household Debt Stress Index) has its own orientation doc at `hdsi/docs/CLAUDE.md` — read that before working on it.
 
-The `oxymoron/` subproject is a Lean 4 proof (not Python) that decides whether a word is an oxymoron; see `oxymoron/README.md`. `selftest.py` doesn't cover it — check it with `lean oxymoron/Oxymoron.lean`.
+The `oxymoron/` subproject is a Lean 4 proof (not Python) that decides whether a word is an oxymoron; see `oxymoron/README.md`. `selftest.py` doesn't cover it — check it with `oxymoron/check.sh` (needs `lean` on PATH), which is also what its CI workflow runs.
 
 ## Tool conventions
 
